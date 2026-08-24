@@ -15,3 +15,27 @@ function responseJson(bool $status, mixed $data, int $code = 400){
           'status' => $code
      ]); exit;
 }
+
+function parseVal(mixed $var, string $type): mixed{
+     $var = match ($type) {
+          'int' => intval($var),
+          'float' => floatval($var),
+          'bool' || 'boolean' => boolval($var),
+          default => 4,
+     };
+
+     return $var;
+}
+
+function gerarUuid(): string
+{
+    $data = random_bytes(16);
+
+    // Define versão 4
+    $data[6] = chr(ord($data[6]) & 0x0f | 0x40);
+
+    // Define variante RFC 4122
+    $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
+
+    return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}

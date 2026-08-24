@@ -6,7 +6,7 @@ use PDO;
 
 class DbConnect
 {
-    private PDO $con;
+    protected PDO $con;
 
     function __construct()
     {
@@ -22,20 +22,19 @@ class DbConnect
 
     public function execute(string $sql,array $values = [])
     {
-        try{
-            $exec = $this->con->prepare($sql);
-            $data = [];
-            if(!empty($values)){
-                $exec->execute($values);
-            }else{
-                $exec->execute();
-            }
-            $data = $exec->fetchAll(\PDO::FETCH_OBJ);
-            return (object)['success' => 1, 'data' => $data];
-        } catch(\PDOException $e){
-            return (object)['success' => 0, 'message' => $e->getMessage()];
+        $exec = $this->con->prepare($sql);
+        if(!empty($values)){
+            $exec->execute($values);
+        }else{
+            $exec->execute();
         }
+        return $exec;
+    }
 
+    public function fetch(string $sql,array $values = []){
+        $exec = $this->execute($sql, $values);
+        $data = $exec->fetchAll(\PDO::FETCH_OBJ);
+        return $data;
     }
 
     public function exec(string $sql){
