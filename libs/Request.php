@@ -40,4 +40,44 @@ class Request
 
 		return (object)$_FILES[$key];
 	}
+	
+	static function payload(string $key, string $parse = ''): mixed{
+		if(!isset($_POST['payload']) || empty($_POST['payload'])){
+			$payload = file_get_contents("php://input");
+			$inputs = json_decode($payload, true);
+			$_POST['payload'] = $inputs;
+		}
+
+		if(!isset($_POST['payload'][$key])){
+			return false;
+		}
+
+		if(!$parse){
+			return $_POST['payload'][$key];
+		}
+
+		return parseVal($_POST['payload'][$key], $parse);
+	}
+
+	public static function validarMetodo(array $metodosPermitidos): void
+	{
+		$metodoAtual = $_SERVER['REQUEST_METHOD'];
+
+		$metodosPermitidos = array_map(
+			'strtoupper',
+			$metodosPermitidos
+		);
+
+		if (!in_array($metodoAtual, $metodosPermitidos, true)) {
+			http_response_code(405);
+
+			header('Content-Type: application/json');
+
+			echo json_encode([
+				'erro' => 'Método HTTP não permitido'
+			]);
+
+			exit;
+		}
+	}
 }

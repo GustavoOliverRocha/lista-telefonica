@@ -13,7 +13,9 @@ function responseJson(bool $status, mixed $data, int $code = 400){
           'success' => $status,
           'data' => $data,
           'status' => $code
-     ]); exit;
+     ]); 
+     http_response_code($code);
+     exit;
 }
 
 function parseVal(mixed $var, string $type): mixed{

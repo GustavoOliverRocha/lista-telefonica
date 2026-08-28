@@ -56,7 +56,7 @@ class Usuario{
     }
 
     public function findByLogin(string $login, string $senha){
-        $sql = "SELECT id,uuid,nome FROM usuario WHERE login = ? AND senha = ?;";
+        $sql = "SELECT id,uuid,nome,login FROM usuario WHERE login = ? AND senha = ?;";
         $data = $this->db->fetch($sql, [$login,$senha]);
         if(!isset($data[0]->id)){
             return false;

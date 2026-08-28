@@ -3,7 +3,6 @@
 namespace Controller\Usuario;
 
 use Exception;
-use Libs\Jwt;
 use Libs\Request;
 use Model\Usuario;
 
@@ -12,6 +11,10 @@ class CadastroController{
     }
 
     private function verificar(){
+        $payload = file_get_contents("php://input");
+        $inputs = json_decode($payload, true);
+        $_POST = $inputs;
+
         $nome = Request::post('nome');
         if(empty($nome)){
             responseJson(false,['message' => 'Nome de usuário não pode ficar vazio']);
@@ -57,64 +60,5 @@ class CadastroController{
         }catch(Exception $e){
             responseJson(false,['message' => $e->getMessage()],500);
         }
-    }
-
-    public function logar(){
-        try{
-            $login = Request::post('login');
-            if(empty($login)){
-                responseJson(false,['message' => 'Login não pode ficar vazio']);
-            }
-
-            $senha = Request::post('senha');
-            if(empty($senha)){
-                responseJson(false,['message' => 'Senha não pode ficar vazia']);
-            }
-
-            $senha = md5($senha);
-
-            $usuario = (new Usuario)->findByLogin($login,$senha);
-            if(!isset($usuario->id)){
-                responseJson(false,['message' => 'Usuário ou senha incorretos']);
-            }
-
-            $sessToken = Jwt::generate($usuario);
-            setcookie('access_token', $sessToken, [
-                'httponly' => true,
-                'secure' => true,
-                'samesite' => 'Lax',
-                'path' => '/',
-            ]);
-
-            //Logar
-            //responseJson(true,['sess-token-' => $sessToken, 'decode' => Jwt::decode($sessToken), 'validade' => Jwt::validate($sessToken)]);
-            responseJson(true,['message' => 'Login realizado com sucesso']);
-        }catch(Exception $e){
-            responseJson(false,['message' => $e->getMessage()]);
-        }
-    }
-
-    public function validarSess(){
-        if(!isset($_COOKIE['access-token']) || empty($_COOKIE['access-token'])){
-            responseJson(false,['session' => false,'message' => 'Não há sessão']);
-        }
-
-        $jwt = Jwt::decode($_COOKIE['access-token']);
-        if(!isset($jwt->data->uuid)){
-            responseJson(false,['session' => false, 'message' => 'Não há dados na sessão', 'data' => $jwt]);
-        }
-
-        return $jwt;
-    }
-
-    public function getUsuarioData(){
-        try{
-            $sess = $this->validarSess();
-            //$usuario = (new Usuario)->findById($sess->data->id);
-            responseJson(true,['data' => $sess->data]);
-        }catch(Exception $e){
-            responseJson(false,['message' => $e->getMessage()]);
-        }
-        
     }
 }

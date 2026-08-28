@@ -50,9 +50,7 @@ class RouteManager
 
 		if(!isset($this->params))
 		{
-			//echo "404";
-			(new HttpError)->__404PageNotFound();
-			exit;
+			responseJson(false,['message' => 'Rota não encontrada'], 404);
 		}
 	}
 

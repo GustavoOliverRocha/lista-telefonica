@@ -27,8 +27,9 @@ function responseJson(bool $status, mixed $data = null, int $code = 200){
      echo json_encode([
           'success' => $status,
           'data' => $data,
-          'status' => $code
-     ]); exit;
+     ]); 
+     http_response_code($code);
+     exit;
 }
 
 function gerarUuid(): string
