@@ -6,6 +6,7 @@ use Exception;
 use Model\Contato;
 use Libs\Session;
 use Libs\Request;
+use Libs\Media;
 
 class CadastroController{
     public function __construct() {
@@ -17,14 +18,14 @@ class CadastroController{
             responseJson(false,['message' => 'Não há sessão ativa', 'sess' => $sess]);
         }
 
-        $nome = Request::payload('nome');
+        $nome = Request::post('nome');
         if(!$nome){
             responseJson(false,['message' => 'Nome não pode ficar vazio']);
         }
 
-        $apelido = Request::payload('apelido');
-        $descricao = Request::payload('descricao');
-        $foto_url = Request::payload('foto_url');
+        $apelido = Request::post('apelido');
+        $descricao = Request::post('descricao');
+        $foto_url = Request::post('foto_url');
 
         $data = (object)[
             'usuario_id' => $sess->id,
@@ -35,11 +36,21 @@ class CadastroController{
             'foto_url' => $foto_url
         ];
 
-        $uuid = Request::payload('uuid');
+        $uuid = Request::post('uuid');
         if(isset($uuid) && !empty($uuid)){
             $data->update_uuid = $uuid;
         }else{
             $data->uuid = gerarUuid();
+        }
+
+        $foto = Request::file('foto', ['jpg', 'jpeg', 'png','webp']);
+        if($foto){
+            $media = Media::upload($foto, 'contatos', 'foto_');
+            //dd($media);
+            if(!$media->success){
+                responseJson(false,['message' => $media->message]);
+            }
+            $data->foto_url = $media->url;
         }
 
         return (object) $data;
