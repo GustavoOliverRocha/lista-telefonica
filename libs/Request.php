@@ -29,7 +29,7 @@ class Request
 		return parseVal($_POST[$key], $parse);
 	}
 
-	static function files(string $key): object|bool{
+	static function file(string $key, array $allowedExtensions = []): object|bool{
 		$cond = isset($_FILES[$key]['tmp_name']) && !empty($_FILES[$key]['tmp_name']) && $_FILES[$key]['error'] == 0; 
 		if(!$cond){
 			return false;
@@ -37,6 +37,11 @@ class Request
 
 		$_FILES[$key]['extension'] = strtolower(pathinfo($_FILES[$key]['name'], PATHINFO_EXTENSION));
 		$_FILES[$key]['path'] = $_FILES[$key]['tmp_name'];
+
+		if(!empty($allowedExtensions) && !in_array($_FILES[$key]['extension'], $allowedExtensions, true)){
+			throw new \Exception("Extensão de arquivo não permitida. Permitidas: " . implode(', ', $allowedExtensions));
+			//return false;
+		}
 
 		return (object)$_FILES[$key];
 	}
