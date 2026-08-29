@@ -32,6 +32,8 @@ $sql = '
     CREATE TABLE IF NOT EXISTS telefone(
         id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
         uuid VARCHAR(36) UNIQUE,
+        usuario_id INT,
+        usuario_uuid VARCHAR(36),
         contato_id INT,
         contato_uuid VARCHAR(36),
         numero VARCHAR(36) NOT NULL,
