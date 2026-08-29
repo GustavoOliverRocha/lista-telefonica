@@ -7,12 +7,11 @@ function dd(mixed $data, bool $stop = true){
      }
 }
 
-function responseJson(bool $status, mixed $data, int $code = 400){
+function responseJson(bool $status, mixed $data = null, int $code = 200){
      header('Content-Type: application/json; charset=utf-8'); 
      echo json_encode([
           'success' => $status,
           'data' => $data,
-          'status' => $code
      ]); 
      http_response_code($code);
      exit;
@@ -40,4 +39,13 @@ function gerarUuid(): string
     $data[8] = chr(ord($data[8]) & 0x3f | 0x80);
 
     return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}
+
+function baseUrl(): string
+{
+    $protocol = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? "https://" : "http://";
+    $host = $_SERVER['HTTP_HOST'];
+    $scriptDir = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
+    
+    return $protocol . $host . $scriptDir;
 }
