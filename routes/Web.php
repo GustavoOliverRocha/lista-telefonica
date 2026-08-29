@@ -13,6 +13,10 @@ return [
 	'contato/cadastrar' => [\Controller\Contato\CadastroController::class,'cadastrar'],
 	'contato/remover' => [\Controller\Contato\CadastroController::class,'remover'],
 	'contato/listar' => [ContatoListaController::class, 'getByUsuario'],
+
+	'contato/telefones' => [\Controller\Telefone\ListaController::class, 'getByContato'],
+	'telefone/cadastrar' => [\Controller\Telefone\CadastroController::class, 'cadastrar'],
+	'telefone/remover' => [\Controller\Telefone\CadastroController::class, 'remover'],
 ];
 
 		
