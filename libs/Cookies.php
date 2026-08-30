@@ -18,6 +18,6 @@ class Cookies
     }
 
     static function drop(string $key){
-        setcookie($key, '', -1);
+        setcookie($key, '', time() - 3600, "/");
     }
 }
