@@ -36,6 +36,10 @@ O principal objetivo deste projeto é praticar conceitos relacionados ao desenvo
 
 O PHP também é utilizado no front-end para o carregamento das views.
 
+### Testes
+
+* Postman - para testar as requisições
+
 ## Estrutura
 
 A aplicação é dividida em duas partes principais:
