@@ -2,6 +2,7 @@
 
 namespace Controller\Usuario;
 
+use Libs\Cookies;
 use Model\Usuario;
 use Libs\Jwt;
 use Libs\Request;
@@ -53,6 +54,10 @@ class LoginController{
 
     public function validarSessao(){
         Session::validarSessao();
+    }
+
+    public function logout(){
+        Cookies::drop('access_token');
     }
 
 
