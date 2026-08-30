@@ -10,6 +10,7 @@ return [
 	'usuario/validar' => [LoginController::class, 'validarSessao'],
 	'usuario/cadastrar' => [UsuarioCadastroController::class,'cadastrar'],
 	'usuario/logar' => [LoginController::class,'logar'],
+	'usuario/logout' => [LoginController::class,'logout'],
 	'contato/cadastrar' => [\Controller\Contato\CadastroController::class,'cadastrar'],
 	'contato/remover' => [\Controller\Contato\CadastroController::class,'remover'],
 	'contato/listar' => [ContatoListaController::class, 'getByUsuario'],

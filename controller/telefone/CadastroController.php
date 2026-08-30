@@ -17,22 +17,22 @@ class CadastroController{
             responseJson(false,['message' => 'Não há sessão ativa', 'sess' => $sess]);
         }
 
-        $contato_id = Request::payload('contato_id','int');
+        $contato_id = Request::post('contato_id','int');
         if(!$contato_id){
             responseJson(false,['message' => 'ID do contato não informado']);
         }
 
-        $contato_uuid = Request::payload('contato_uuid');
+        $contato_uuid = Request::post('contato_uuid');
         if(!$contato_uuid){
             responseJson(false,['message' => 'UUID do contato não informado']);
         }
 
-        $numero = Request::payload('numero');
+        $numero = Request::post('numero');
         if(!$numero){
             responseJson(false,['message' => 'Número não pode ficar vazio']);
         }
 
-        $tipo = Request::payload('tipo');
+        $tipo = Request::post('tipo');
         if(!$tipo){
             responseJson(false,['message' => 'Tipo de telefone não pode ficar vazio']);
         }
@@ -46,7 +46,7 @@ class CadastroController{
             'tipo' => $tipo,
         ];
 
-        $uuid = Request::payload('uuid');
+        $uuid = Request::post('uuid');
         if(isset($uuid) && !empty($uuid)){
             $data->update_uuid = $uuid;
         }else{

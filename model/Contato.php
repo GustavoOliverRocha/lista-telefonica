@@ -13,8 +13,7 @@ class Contato{
     }
 
     public function getByUsuario(string $usuario_uuid){
-        $baseUri = baseUrl();
-        $sql = "SELECT contato.nome,contato.descricao,contato.foto_url,contato.apelido,contato.foto_url FROM contato WHERE contato.usuario_uuid = ?;";
+        $sql = "SELECT contato.id,contato.uuid,contato.nome,contato.descricao,contato.foto_url,contato.apelido,contato.foto_url FROM contato WHERE contato.usuario_uuid = ?;";
         $data = $this->db->fetch($sql, [$usuario_uuid]);
         if(!isset($data[0]) || empty($data)){
             return false;
