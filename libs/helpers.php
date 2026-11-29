@@ -49,3 +49,9 @@ function baseUrl(): string
     
     return $protocol . $host . $scriptDir;
 }
+
+function abort_if(bool $condicao, string $message, $exceptionClass = Exception::class){
+	if($condicao){
+		throw new $exceptionClass($message);
+	}
+}

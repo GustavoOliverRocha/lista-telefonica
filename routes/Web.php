@@ -4,6 +4,7 @@ use Controller\Teste\Test;
 use Controller\Usuario\CadastroController AS UsuarioCadastroController; 
 use Controller\Contato\ListaController AS ContatoListaController;
 use Controller\Usuario\LoginController;
+use Controller\IndexController;
 
 return [
 	'teste' => [Test::class, 'testee'],
@@ -18,6 +19,9 @@ return [
 	'contato/telefones' => [\Controller\Telefone\ListaController::class, 'getByContato'],
 	'telefone/cadastrar' => [\Controller\Telefone\CadastroController::class, 'cadastrar'],
 	'telefone/remover' => [\Controller\Telefone\CadastroController::class, 'remover'],
+
+	'home' => [IndexController::class, 'home'],
+	'login' => [IndexController::class, 'login']
 ];
 
 		
